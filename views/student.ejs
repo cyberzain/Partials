@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+</head>
+<body>
+    <h1>Student List</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Phone</th>
+                <th>Grade</th>
+                <th>Class Name</th>
+            </tr>
+        </thead>
+        <tbody>
+          <%  if(students.length === 0) { %>
+                <tr>
+                    <td colspan="5">No students found.</td>
+                </tr>
+            <% }else{ %>
+            <% students.forEach(student => { %>
+                <tr>
+                    <td><%= student.name %></td>
+                    <td><%= student.age %></td>
+                    <td><%= student.phone %></td>
+                    <td><%= student.grade %></td>
+                    <td><%= student.className %></td>
+                </tr>
+            <% }) %>
+            <% } %>
+
+        </tbody>
+    </table>
+<form method="GET" action="/student">
+    <label for="page">Page:</label>
+    <input type="number" id="page" name="page" value="<%= pagination.currentPage %>" min="1">
+    <label for="limit">Limit:</label>
+    <input type="number" id="limit" name="limit" value="<%= pagination.limit %>" min="1">
+    <button type="submit">Go</button>
+</form>
+<div>
+    <p>Page <%= pagination.currentPage %> of <%= pagination.totalPages %></p>
+    <p>Total Students: <%= pagination.totalStudents %></p>
+    <p>limit <%= pagination.limit %></p>
+    <p>total Pages <%= pagination.totalPages %></p>
+</div>
+
+</body>
+</html>
+
